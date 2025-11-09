@@ -1,65 +1,62 @@
-import Image from "next/image";
+import AboutUs from "./components/homepage/AboutUs";
+import Background from "./components/homepage/Background";
+import Clients from "./components/homepage/Clients";
+import Footer from "./components/homepage/Footer";
+import Header from "./components/homepage/Header";
+// import Hero from "./components/homepage/Hero";
+import Hero2 from "./components/homepage/Hero2";
+import HeroSection from "./components/homepage/Main";
+import OurServices from "./components/homepage/OurServices";
+import OurSolutions from "./components/homepage/OurSolutions";
+import Partners from "./components/homepage/Partners";
+import Resources from "./components/homepage/Resources";
+import ScrollIndicator from "./components/homepage/ScrollIndicator";
+import dynamic from "next/dynamic";
 
-export default function Home() {
+// const Hero = dynamic(() => import("./components/homepage/Hero"), { ssr: false });
+
+
+
+export default function StarSecHomepage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-white"> {/* Background for the reveal area */}
+      
+      {/* This <main> tag wraps ALL content *except* the footer.
+        It has a higher z-index (z-10) and a solid background (bg-white),
+        which makes it scroll *over* the sticky footer.
+      */}
+      <main className="relative z-10 bg-white">
+        {/* Hero Section with its own background */}
+          <Header />
+        <div className="bg-gradient-to-br from-[#1a2561] via-[#243175] to-[#2d3a85] relative overflow-hidden">
+          <Background />
+          <HeroSection />
+          {/* <Hero2 /> */}
+          <ScrollIndicator />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        {/* The following sections are on the white/light part of the page */}
+        <AboutUs />
+        
+        <OurSolutions />
+
+        <OurServices />
+
+        {/* Dark blue background section */}
+        <Resources />
+
+        {/* Light grey background section */}
+        <Partners />
+
+        {/* Dark blue Clients section */}
+        <Clients />
       </main>
+
+      {/* The Footer is now outside the <main> block.
+        It is "sticky" and has a lower z-index (z-5),
+        so the <main> content scrolls over it.
+      */}
+      <Footer />
     </div>
   );
 }
